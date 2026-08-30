@@ -1,0 +1,43 @@
+{
+  "_comment": [
+    "Copy this to the path named by STASH_SITE_FILE (default ./sites/site.json) and fill in real",
+    "coordinates. That file is gitignored and nothing in this codebase ever logs its contents —",
+    "the logger actively redacts anything shaped like a position.",
+    "",
+    "The coordinates below are deliberately meaningless placeholders. Replace them.",
+    "",
+    "pattern:",
+    "  chest-column       a single stack of chests",
+    "  hopper-fed-column  chest / downward hopper alternating, so a drop at the top cascades down",
+    "  hopper-chain       one chest at the base with a downward hopper column above it",
+    "  chest-slab         a width x depth x height block of chests. The footprint is limited by",
+    "                     interaction reach from the single pillaring column: at the default",
+    "                     PLACEMENT_REACH=4.0 only 2x2 fits. `npm run plan` computes the exact",
+    "                     limit for your settings and refuses anything larger, rather than",
+    "                     building a tower with holes in it. For a bigger stash, build several",
+    "                     adjacent towers.",
+    "",
+    "doubleChests: leave false. From layer 1 up, every reference block is a container, so placements",
+    "must sneak, and vanilla never auto-pairs a chest placed while sneaking against a vertical face.",
+    "Singles are what you will actually get.",
+    "",
+    "Materials come from shulker boxes carried in the bot's inventory — it sets one down, empties it,",
+    "breaks it and picks it back up when it runs dry. There is no fixed supply-chest option, because",
+    "fetching from a ground-level chest 200 blocks below mid-build is a different feature. Load the",
+    "bot before it leaves; `npm run plan` prints the exact bill."
+  ],
+
+  "name": "example-site",
+  "pattern": "hopper-fed-column",
+
+  "origin": { "x": 128, "y": 64, "z": -96 },
+  "width": 1,
+  "depth": 1,
+  "height": 32,
+  "doubleChests": false,
+
+  "travelTo": null,
+  "scaffoldColumn": null,
+
+  "scaffoldItem": "cobblestone"
+}

@@ -1,0 +1,57 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Secrets and coordinates — NEVER commit these.
+.env
+.msa-cache/
+accounts.txt
+proxies.txt
+sites/*
+!sites/site.example.json
+*.site.json
+*.build.json
+
+# Schematics. A .litematic encodes a real build; the placement anchor beside it is a real coordinate.
+schematics/*
+!schematics/README.md
+*.litematic
+logs/
+
+# Packet captures. These contain absolute positions and possibly session material.
+capture/
+
+# join ladder history (per-account, local only)
+.join-ledger.json
+
+# Fleet roster — names real accounts.
+fleet.json
+
+# Proxy credentials, written by the fleet panel.
+proxies.json
+
+# Pending 6b6t verification gates, shared between bots and the panel (runtime state).
+.auth-gates.json
+
+# ---------------------------------------------------------------------------
+# Added 2026-08-14, when this became a PUBLIC repo (Melon Builder).
+#
+# The rules above were written for a private tree. Publishing found the gaps:
+# every one of these was staged for commit by `git add -A`.
+# ---------------------------------------------------------------------------
+
+# BACKUPS OF THE SECRET FILES. `fleet.json` and `proxies.json` were ignored;
+# their .bak siblings were not. proxies.json.bak carries live proxy passwords.
+*.bak
+*.bak-*
+fleet.json*
+proxies.json*
+
+# Logs at the REPO ROOT. The `logs/` rule above does not reach these, and they
+# name real accounts and an egress IP.
+/*.log
+
+# Operator-facing working notes. These name real accounts, proxy IPs and the
+# account-handover procedure — internal, not documentation.
+HANDOVER.md
+MORNING-*.md

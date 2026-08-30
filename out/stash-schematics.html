@@ -1,0 +1,417 @@
+<title>MelonBank stash schematics &mdash; with walkways</title>
+<style>
+  :root {
+    --ground: #eceeed;
+    --surface: #ffffff;
+    --edge: #d2d8d7;
+    --ink: #171d20;
+    --ink-soft: #5c6a6e;
+    --redstone: #b02725;
+    --lantern: #2b7f7d;
+    --grid-off: #d8dedd;
+    --shadow: 0 1px 2px rgba(23, 29, 32, .07), 0 8px 24px -12px rgba(23, 29, 32, .18);
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", "Segoe UI Mono", "Roboto Mono", monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #12181c;
+      --surface: #1a2228;
+      --edge: #2c383f;
+      --ink: #eef2f0;
+      --ink-soft: #93a4aa;
+      --redstone: #e8524d;
+      --lantern: #8fd3d0;
+      --grid-off: #2c383f;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -14px rgba(0, 0, 0, .7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #12181c;
+    --surface: #1a2228;
+    --edge: #2c383f;
+    --ink: #eef2f0;
+    --ink-soft: #93a4aa;
+    --redstone: #e8524d;
+    --lantern: #8fd3d0;
+    --grid-off: #2c383f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -14px rgba(0, 0, 0, .7);
+  }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+
+  .masthead { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1rem; }
+  .eyebrow {
+    font-family: var(--mono); font-size: .75rem; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--lantern); margin: 0;
+  }
+  h1 {
+    margin: 0; font-size: clamp(1.9rem, 4.5vw, 2.9rem); line-height: 1.1;
+    font-weight: 650; letter-spacing: -.02em; text-wrap: balance;
+  }
+  .lede { margin: 0; max-width: 60ch; color: var(--ink-soft); font-size: 1.05rem; }
+
+  .note {
+    margin: 2.25rem 0 0; padding: 1.1rem 1.25rem;
+    background: var(--surface); border: 1px solid var(--edge);
+    border-left: 3px solid var(--redstone); border-radius: 4px;
+  }
+  .note h3 { margin: 0 0 .4rem; font-size: .95rem; letter-spacing: -.01em; }
+  .note p { margin: 0; color: var(--ink-soft); font-size: .93rem; max-width: 68ch; }
+  .note p + p { margin-top: .55rem; }
+
+  .grid { display: grid; gap: 1rem; margin-top: 2rem;
+          grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); }
+
+  .stash {
+    display: flex; flex-direction: column; gap: 1rem;
+    background: var(--surface); border: 1px solid var(--edge);
+    border-radius: 5px; padding: 1.25rem; box-shadow: var(--shadow);
+  }
+  .head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+  .head h2 {
+    margin: 0; font-family: var(--mono); font-size: 1.5rem;
+    font-weight: 600; letter-spacing: -.02em;
+  }
+  .dubs { margin: 0; font-size: .8rem; color: var(--ink-soft); text-align: right; }
+  .dubs span {
+    display: block; font-family: var(--mono); font-size: 1rem;
+    font-variant-numeric: tabular-nums; color: var(--ink);
+  }
+
+  .viz { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+  .map {
+    display: grid; grid-template-columns: repeat(var(--cols), 1fr);
+    gap: 2px; width: 100%; max-width: 11.5rem;
+  }
+  .map .c { aspect-ratio: 1; background: var(--grid-off); border-radius: 1px; }
+  .map .mid { background: var(--redstone); }
+  .cap {
+    margin: 0; font-family: var(--mono); font-size: .72rem;
+    letter-spacing: .06em; color: var(--ink-soft);
+  }
+
+  .specs { margin: 0; display: flex; flex-direction: column; gap: .3rem; font-size: .82rem; }
+  .specs > div { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .specs dt { color: var(--ink-soft); white-space: pre; }
+  .specs dd {
+    margin: 0; font-family: var(--mono); font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .tick { border-top: 1px solid var(--edge); padding-top: .85rem; display: grid; gap: .4rem; }
+  .tick-label {
+    margin: 0; font-size: .7rem; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--ink-soft);
+  }
+  .gauge { display: flex; gap: 3px; }
+  .gauge .seg { height: 6px; flex: 1; background: var(--grid-off); border-radius: 1px; }
+  .gauge .on { background: var(--lantern); }
+  .tick-value { margin: 0; font-size: .78rem; color: var(--ink-soft); font-family: var(--mono); }
+  .tick-value strong { color: var(--ink); }
+
+  .dl {
+    margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+    gap: .5rem; padding: .7rem .9rem; border-radius: 4px;
+    background: var(--redstone); color: #fff; text-decoration: none;
+    font-size: .9rem; font-weight: 600; letter-spacing: -.01em;
+    transition: filter .15s ease;
+  }
+  .dl:hover { filter: brightness(1.08); }
+  .dl:focus-visible { outline: 2px solid var(--lantern); outline-offset: 2px; }
+  .sz { font-family: var(--mono); font-size: .75rem; font-weight: 400; opacity: .85; }
+
+  .foot {
+    margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--edge);
+    color: var(--ink-soft); font-size: .85rem;
+  }
+  .foot p { margin: 0 0 .5rem; max-width: 72ch; }
+  .foot code {
+    font-family: var(--mono); font-size: .82em;
+    background: var(--ground); padding: .1em .35em; border-radius: 3px; border: 1px solid var(--edge);
+  }
+  button.dl { border: 0; font-family: inherit; cursor: pointer; width: 100%; }
+  .dl.done { background: var(--lantern); color: #0d1417; }
+  .lan { border-left-color: var(--lantern); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<script>
+  /**
+   * A data: URI in an <a download> is refused by the artifact sandbox — the operator clicked and got
+   * nothing. Decoding to a Blob and clicking an object URL is the version that the sandbox permits;
+   * if even that is blocked, the page points at the LAN server instead.
+   */
+  const FILES = {"MelonBank_stash_4k_walkways.litematic":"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","MelonBank_stash_10k_walkways.litematic":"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","MelonBank_stash_14k_walkways.litematic":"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","MelonBank_stash_19k_walkways.litematic":"H4sIAAAAAAAACu2dQW8bxxWAR5Ycb+QE3RRtaqA5rHxKAMGo7MRxAgRIGaeHAC6M2EiPzkpaS4RoUiVXsR2ggCXokIOPOeVSG8il/RXNoT3lRyS39tw/0C53VxRp0SRnR9r3ht93mDjLxxE5M/vtjPw8s2zMovnVrWY72ejG99ObcRp/kXR7zU7bmDd+XDQXjv7PXFg0y3f21gcXFpZNcCtJ4804jQOz9Mf4QWLeupW0Ou1G3N6510vj3va9tQ927j2MWzsP48e9wLzy+710u9M1b93JXmzsNVubSTcqXo92W3G7nXQDc/Fm0tvoNnfT7Af9573r0ebebhL10ji70IseRdeuZdfWe9FH0dqNG2vXr0TvP7oRbWzvtXd60dtra1cfrV298c5q9LDT7aX59Wiz2Uvj9kYS3e92HkQbSTvtJtG70dtpc2Mn6sabzb1edP2dK9Gfik8bxWnUih8n3V50bfX66gera1dX195bXbvxYfZJmt2NuJesRr3dZjuJNjsP21ESb2xHyeZWshptxGn2paL1Trod9ZqbSS/q3I+Sr5Lu42g9bm+uRr0kjlpxO0267eL69StL5uLd5oPkk24Sp8mmMQt//e/NH82SeS27equz2bzfHFxeNBfvdtK41Wh1NnZ6ZuEvH5VXvui09h4k5vy/s5jPk61mp/1JZ6+d5l32+qftjVan12xv3Wl+nSyahUfGmN1Fs/DYGPPbRbPwtTHmiTHL5kL+3t7yy3t12QS3O71m1jVFbaaozRS1ZZUtvfSnvWre6H+PO2mcJrfjVpKmybIx5pfluHr9QTlEP4ybXVNefnNw+c97cTf9+t56Vs3R678evN5L4ntFgx+9/IvByxvbSS9dNsu3u53dpJs2k2y03o83mu0ts5TEvTQwS+nj3cQstZL7aWAuPozTpNvqbG0lm+b8/bjVS0yles93m1vbkyoOBxVvd3Z3k+5IzReSdrzeSjbNUtrdSwY/6Xy70023HdTT6+wdr+fYF+1/7JFqzreSr5KWWXh/5ndcn/kd7838jndnfse1md9xdeZ3rM38jt8N3vGbwTs6cf8Wbd3rNbfaYwZgPiwmjLlZ6+wPkQl1XhrU2U02e2mnnRR37mvm4sAEPWO+isLDlaARHq7kZdBoFBeKy0FxOSTOMu5mdLgS3IzyMovLLxSXD4vLY+P6leRxOr6vsrj+A9QEjf5/GuGTkdLk5RGnH3cz6kdEw3E38zJ6MlK+LK7e71HGKRkHauPwi+g4/IJfVMfhF9Fx+AW/qI7DL6Lj8At+UR2HX0TH4Rf8ojoOv4iOwy/4RXUcfhEdh1/wi+o4/CI6Dr+cblxVnn45+PPipX+t5eXTL/PSmLws4xYvjYsLhj730kpeZv2eleGTvJwcd/6dzz7/9pkxeWlMXp5/Jy8/+zwvv302Oc4vXll7unHpH8bkpTF5+cpa+VoZMTnOrn/LuLzf8jib/i3jGs5axl1N4B6f/eLTGMYv46i/b2A8+GUa6h/D+GUc9fcNjAe/TEP9Y9g3v0DtfHMWP8Rnv/gEfgGN4Bcd4BfQCH7RAX4BjeAXHeAX0Eg+/nJmG6fDcbOO03Fxs47T8XF+YeuDF+PsfFDG5R7P42bz/XDcx8NfL7BumODjKYKgLjz2i7uRJ2AM45cxCOgbGA9+mQIBYxi/jEFA38B48MsUCBjDvvkFaudM8l889otX4BfQCH7RAX4BjeAXHeAX0Ah+0QF+gTrINjE6CA8vXw4a4TfZfjzFhcPiQlBcCIsLK8WFg+LC0zjsXzDV8+v2A1f5dc8D6/y6YDi/bsG6YRfs/0rjOP12zn6ZVjR8UDR8WFxYKS40igtFdwZFd0Zl//Y9/kPYsM2vC4bz62Lr/Lp+LzvJr+u3cPV9qPo1Vd6vquiuc9YdvRBOETRdTW5GXrWayncW42/F3i+BK78cuPNL6MAv/cZ14pcqHZ71jTu/BK78sm7vl9CpX6q2cN7L1e+jsjrritxZ4Zw7v9g7T6BfhM1f+h3u5HnkoV8kzF/OufNL9fuorM66IhGzDnc1jfiF9ZHc+Qvro4nzl4q4m7/M0/ropfkvs8xf1uZyfZS38Cn1zdQInb8IWx9VhPXRybA+Ou3f79b+PBLqFwnzF1H3UVmT/WeQYEt3NbE+UjN/YX2kZ/5S+/NIWrsImr+wPjoBofMX1kcFAucvEud11pBfpwPy60Aj/vplxVkbuavJHr/9Yt/CEvoGxoNfJiNhDOOXk5HQNzAe/DIZCWPYb7+Ar/jrF7/AL6AR/KID/AIawS86wC+gEfyiA/wCGsnHX07F/LqKPjiWX8f5ai8wq+85Xw0k4K1fliJXTeSupgp47ZcKLTzyziXriuBUwC8TwS/4BSzBLxPBL6yPwBJv/eIZ+AU0gl90gF9AI/hFB/gFNIJfdIBfoA6q7l+X7YlW7i9VMb8uDlzl1+0H1r4KhvPrat8vyNX+df3WicOGbX5dMJxft2+dX/c8cJVfJ3F/KfavK3C1f122J5ojv6y780tY2S9hvjv6wsrU53QNx2VndhVx/ZpmP/crv3BQXHDjl8CVXw7s/RK698tLd7Kfggo1sX/dyQj0i6z5Sz7SXDyPKo1+V/tjOvaLhPnLOXd+se8rgX4RUZOr/b29XR8V8xcHfVPVL6yPWB/NVJOkdql6/pGv66Oyha0bWNj+3l6vj6rC/t4nw/rotH+/W/vzSKhfJMxfRN1HZU32n0GCLd3VxPpIzfyF9ZGe+UvtzyNp7SJo/sL66ASEzl9YHxUInL9InNdZQ36dDsivA43gFx347Bd3vsFc0vDVL76NWfwyDTL6Cgbgl0nIGLM++wX8xVe/nGkjngH4BTSCX3SAX0Aj+EUH+AU0gl90gF9AI5c4X00Ftj54Mc7OB0f5dZyvBjOAX3TgsV/OOcusd1cTOMJXv4yMNPt/VyJkzOKXKRDSVzAAv0xAyJj12C/gMb765Uwb8QzAL6AR/KID/AIawS86wC+gEfyiA/wCdVB1/7psT7Ryf6mK+XX7gav8uueBdX5dMJxfV/t+Qa72r+t7/IewYZtfFwzn18XW+XX7gav8Oon7S7F/XYGr/euyPdEc+eXAnV9Cn/ziZP+63C+BK7+s2/sldOqXw2KuOek8qnHnTBU1FXF5fdOcbzUaV/a6dUd7un+dIL9InL+Uz6PZ10tl31RcaQn1i4T5S3kfVV/LVugrgftjiqjJ1f7ec7I+svCLm9HP+oj10aw1SWqXqucfsT4aA+ujM1kfOYH9vU+G9dFZrY9mR9j5Rx6vj6rD+UfOa2J9pGb+wvpIz/yl9ueRtHYRNH9hfXQCQucvrI8KBM5fJM7rrCG/Tgfk14FG8IsO8AtoZD78Enxs2z7273SLv35x18JS+goG4JeXI2XM+usX8Jn58It+8AtoBL/oAL+ARvCLDvALaAS/6AC/gEby8ZdTMb+uog+O5ddxvtoLzOp7zlcDCeAXHeAX0Mhc+EVC/nhFvPWLiH8lAKcFfnk5+IX5C9gzF37xAPwCGsEvOsAvoBH8ogP8AhrBLzrAL1AHVfevy/ZEK/eXqphfFweu8uv2A2tfBcP5dbXvF+Rq/7p+68Rhwza/LhjOr9u3zq97HrjKrxPxN0fsX3cyrvavy/ZEc+SXdXd+CX3yi5P963K/BK78cmDvl9Bnv9Q+XqTtXyfILxLnL+eysMPLxkw6p2tl5Pyt7MyuQg19isuXR+Mm1XdQXBDmFwnzl/w+umx9CwzI7yOrmgT6RURNrvb3nov1kc3IO7lvZq6J9ZGq+QvrowJX5x+xPhoD6yPWR2f0GUZgfaRn/lL780ioXyTMX0TdR2VN9p9Bgi3d1cT6SM38hfWRnvlL7c8jae0iaP7C+ugEhM5fWB8VCJy/SJzXWUN+nQ7IrwON4Bcd4BfQCH7Rga9+WYpctZC7msAd8+AXH8awr34Bv5kHv/gAfgGN4Bcd4BfQCH7RAX4BjeAXHeAX0MglzldTga0PXoyz88FRfh3nq8EM4Bcd4BfQCH7Rga9+OXTWQu5qAnfMg198GMO++gX8Zh784gP4BTSCX3SAX0Aj+EUH+AU0gl90gF+gDqruX5ftiVbuL1Uxv24/cJVf9zywzq8LhvPrat8vyNX+dX2P/xA2bPPrguH8utg6v24/cJVfJ3F/KfavK3C1f122J5ojvxy480vok1+c7F+X+yVw5Zd1e7+EPvul9vEibf86QX6ROH+p/Xkk1C8S5i/9+6j8pwKTzqMad85U3ldZXF7TtOdbjcaVvW7d0SJs6a4mV/t7z8H6yO6fu5zUNxY1sT5SNX+p/XkkrV2qnn/E+mgMrI9YH53RZxiB9ZGe+UvtzyOhfpEwfxF1H5U12X8GCbZ0VxPrIzXzF9ZHeuYvtT+PpLWLoPkL66MTEDp/YX1UIHD+InFeZw35dTogvw40gl90gF9AI/hFB/gFNOK/X845+8Wbu5pmB7+ARvz3ix/gF9AIftEBfgGN4Bcd4BfQCH7RAX4BjeTjL6difl1FHxzLr+N8tReY1fecrwYSwC86wC+gEfyiA/wCGvHfL+5+FVPnL3XwC2jEf7/4AX4BjeAXHeAX0Ah+0QF+AY3gFx3gF6iDqvvXZXuilftLVcyviwNX+XX7gbWvguH8utr3C3K1f12/deKwYZtfFwzn1+1b59c9D1zl10ncX4r96wpc7V+X7YnmyC/r7vwS+uQXJ/vX5X4JXPnlwN4voc9+qX28SNu/TpBfJM5fan8eCfWLhPmLqPuorMn+M0iwpbuaXO3v7fv6aCXIF/uTzulaGTl/Kzuzq1BDn+zPWU2jcZPqK9r5kPWRivlL7c8jae1S9fwj1kdjYH3E+uiMPsMIouZ1rI9YHymdv4i6j8qa7D+DBFu6q4n1kZr5C39/pGf+UvvzSFq7CJq/sD46AaHzF9ZHBQLnLxLnddaQX6cD8utAI/hFB/gFNIJfdIBfQCP4RQf4BTSCX3SAX0Aj+EUH+AU0gl90gF9AI/hFB/gFNHKJ89VUYOuDF+PsfHCUX8f5ajAD+EUH+AU0gl90gF9AI/hFB/gFNIJfdIBfQCP4RQf4BTSCX3SAX0Aj+EUH+AU0Qn6dDsivA43gFx3gF9AIftEBfgGN4Bcd4BfQCH7RAX4BjeAXHeAX0Ah+0QF+AY3gFx3gF6iDceezT3uOu7S4Kztvfv/s56CRl+FhXl7Zycs3v8/LZz9PjtPxfWmXanH5XeBfPqUU6u5f7iPaBb/4S939y31Eu+AXf6m7f7mPaBf84i919y/3Ee2CX/yl7v7lPqJd8Iu/1N2/3Ee0C37xl7r7l/uIdsEvcHZk3R4VZea/qH81Kl4rI8bF/XQs7uJ3//xbXv5UlMbkZRl38buxcUM/9yjuMC+jotQTZ4bj/j5cGpOXk+Nm7Y9xcQD1gF9OI84Mx+EXmFPwy2nEmeE4/AJzCn45jTgzHIdfYE7BL6cRZ4bj8AvMKfjlNOLMcBx+gTkFv5xGnBmOwy8wp+CX04gzw3H4BeaUoBH1x2nUH4XRieM0OpwqzpRlVJRmpAzM6ceF/dfCE+PCopwurt7vkb9WqT+OxQHUA34ZF4dfAKqCX8bF4ReAquCXcXH4BaAq+GVcHH4BqAp+GReHXwCqgl/GxeEXgKrgl3Fx+AWgKtXy6+T5xa848utAN/hFchx+Ad3gF8lx+AV0g18kx+EX0A1+kRyHX0A3+EVyHH4B3eAXyXH4BXSDXyTH4RfQDX6RHIdfQDf4RXIcfgHd4BfJcfgFdINfJMfhF9ANfpEch19AN/hFchx+Ad3gF8lx+AV0g18kx+EXmIVXzWt3m63k03baTJtJr7gWjPz/G7eT9mazvdVodTZ27jY3dkZf+ENrr7k5eOH//A+voBOB/LcDAA==","MelonBank_stash_40k_walkways.litematic":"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"};
+
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('button.dl');
+    if (!button) return;
+    const filename = button.dataset.file;
+    const b64 = FILES[filename];
+    if (!b64) return;
+
+    const raw = atob(b64);
+    const bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i);
+
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+    const label = button.firstChild;
+    label.textContent = 'Saved ';
+    button.classList.add('done');
+    setTimeout(() => { label.textContent = 'Download '; button.classList.remove('done'); }, 2500);
+  });
+</script>
+
+<div class="wrap">
+  <header class="masthead">
+    <p class="eyebrow">MelonBank &middot; StashBuilder</p>
+    <h1>Stash schematics, with walkways</h1>
+    <p class="lede">
+      Five sizes, each a tiling of the same 16&times;16 dupe station &mdash; 336 double chests per
+      chunk. Every one now carries the walkway system: a staircase, a spine down each edge, and a
+      catwalk on both sides of every tower band, lit every sixth block.
+    </p>
+  </header>
+
+  <div class="note lan">
+    <h3>If a download here does nothing</h3>
+    <p>
+      This page is sandboxed, and the sandbox can refuse to save a file. The home server is also
+      serving these directly on the local network &mdash; open
+      <code>http://10.0.0.142:8899/</code> on the laptop and click a file there. That path has no
+      sandbox in the way.
+    </p>
+  </div>
+
+  <div class="note">
+    <h3>Why the walkways exist</h3>
+    <p>
+      The original schematics are a floor, twenty-one layers of chests and hoppers, and a ceiling
+      &mdash; with nothing to stand on in between. A bot on the floor can reach about four layers up
+      and then every remaining cell is unreachable. The fleet ran four and a half hours against that
+      and placed nothing.
+    </p>
+    <p>
+      Decks sit every four layers because that is what reach allows: standing on a deck puts you one
+      block above it, and the fourth layer up is the last one inside a 4.0 block reach. Both sides of
+      each band, because from one side the far row of the top layer sits 4.24 blocks away &mdash;
+      just out of reach, and about 8% of the build.
+    </p>
+  </div>
+
+  <div class="grid">
+
+  <article class="stash">
+    <header class="head">
+      <h2>4k</h2>
+      <p class="dubs"><span>4,032</span> double chests</p>
+    </header>
+
+    <div class="viz">
+      <div class="map" style="--cols:3" role="img"
+    aria-label="3 by 4 chunks, centre marked"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+      <p class="cap">3 &times; 4 chunks</p>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Footprint</dt><dd>48 &times; 64 &times; 27</dd></div>
+      <div><dt>Dupe stations</dt><dd>12</dd></div>
+      <div><dt>Blocks total</dt><dd>21,621</dd></div>
+      <div><dt>Walkway blocks</dt><dd>3,597</dd></div>
+      <div><dt>&nbsp;&nbsp;quartz</dt><dd>3,110</dd></div>
+      <div><dt>&nbsp;&nbsp;sea lantern</dt><dd>478</dd></div>
+      <div><dt>Walkway levels</dt><dd>3, 6, 9, 12, 15, 18</dd></div>
+    </dl>
+
+    <div class="tick">
+      <p class="tick-label">Chunk distance from centre</p>
+      <div class="gauge" role="img" aria-label="2 of 6 chunks">
+        <i class="seg on"></i><i class="seg on"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i>
+      </div>
+      <p class="tick-value"><strong>2</strong> of 6 &mdash; fits</p>
+    </div>
+
+    <button class="dl" type="button" data-file="MelonBank_stash_4k_walkways.litematic">
+      Download <span class="sz">2.2 KB</span>
+    </button>
+  </article>
+
+  <article class="stash">
+    <header class="head">
+      <h2>10k</h2>
+      <p class="dubs"><span>10,080</span> double chests</p>
+    </header>
+
+    <div class="viz">
+      <div class="map" style="--cols:5" role="img"
+    aria-label="5 by 6 chunks, centre marked"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+      <p class="cap">5 &times; 6 chunks</p>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Footprint</dt><dd>80 &times; 96 &times; 27</dd></div>
+      <div><dt>Dupe stations</dt><dd>30</dd></div>
+      <div><dt>Blocks total</dt><dd>52,833</dd></div>
+      <div><dt>Walkway blocks</dt><dd>7,773</dd></div>
+      <div><dt>&nbsp;&nbsp;quartz</dt><dd>6,620</dd></div>
+      <div><dt>&nbsp;&nbsp;sea lantern</dt><dd>1,144</dd></div>
+      <div><dt>Walkway levels</dt><dd>3, 6, 9, 12, 15, 18</dd></div>
+    </dl>
+
+    <div class="tick">
+      <p class="tick-label">Chunk distance from centre</p>
+      <div class="gauge" role="img" aria-label="3 of 6 chunks">
+        <i class="seg on"></i><i class="seg on"></i><i class="seg on"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i>
+      </div>
+      <p class="tick-value"><strong>3</strong> of 6 &mdash; fits</p>
+    </div>
+
+    <button class="dl" type="button" data-file="MelonBank_stash_10k_walkways.litematic">
+      Download <span class="sz">3.0 KB</span>
+    </button>
+  </article>
+
+  <article class="stash">
+    <header class="head">
+      <h2>14k</h2>
+      <p class="dubs"><span>14,112</span> double chests</p>
+    </header>
+
+    <div class="viz">
+      <div class="map" style="--cols:6" role="img"
+    aria-label="6 by 7 chunks, centre marked"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+      <p class="cap">6 &times; 7 chunks</p>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Footprint</dt><dd>96 &times; 112 &times; 27</dd></div>
+      <div><dt>Dupe stations</dt><dd>42</dd></div>
+      <div><dt>Blocks total</dt><dd>73,521</dd></div>
+      <div><dt>Walkway blocks</dt><dd>10,437</dd></div>
+      <div><dt>&nbsp;&nbsp;quartz</dt><dd>8,925</dd></div>
+      <div><dt>&nbsp;&nbsp;sea lantern</dt><dd>1,504</dd></div>
+      <div><dt>Walkway levels</dt><dd>3, 6, 9, 12, 15, 18</dd></div>
+    </dl>
+
+    <div class="tick">
+      <p class="tick-label">Chunk distance from centre</p>
+      <div class="gauge" role="img" aria-label="3 of 6 chunks">
+        <i class="seg on"></i><i class="seg on"></i><i class="seg on"></i><i class="seg"></i><i class="seg"></i><i class="seg"></i>
+      </div>
+      <p class="tick-value"><strong>3</strong> of 6 &mdash; fits</p>
+    </div>
+
+    <button class="dl" type="button" data-file="MelonBank_stash_14k_walkways.litematic">
+      Download <span class="sz">3.2 KB</span>
+    </button>
+  </article>
+
+  <article class="stash">
+    <header class="head">
+      <h2>19k</h2>
+      <p class="dubs"><span>18,816</span> double chests</p>
+    </header>
+
+    <div class="viz">
+      <div class="map" style="--cols:7" role="img"
+    aria-label="7 by 8 chunks, centre marked"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+      <p class="cap">7 &times; 8 chunks</p>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Footprint</dt><dd>112 &times; 128 &times; 27</dd></div>
+      <div><dt>Dupe stations</dt><dd>56</dd></div>
+      <div><dt>Blocks total</dt><dd>97,597</dd></div>
+      <div><dt>Walkway blocks</dt><dd>13,485</dd></div>
+      <div><dt>&nbsp;&nbsp;quartz</dt><dd>11,468</dd></div>
+      <div><dt>&nbsp;&nbsp;sea lantern</dt><dd>2,008</dd></div>
+      <div><dt>Walkway levels</dt><dd>3, 6, 9, 12, 15, 18</dd></div>
+    </dl>
+
+    <div class="tick">
+      <p class="tick-label">Chunk distance from centre</p>
+      <div class="gauge" role="img" aria-label="4 of 6 chunks">
+        <i class="seg on"></i><i class="seg on"></i><i class="seg on"></i><i class="seg on"></i><i class="seg"></i><i class="seg"></i>
+      </div>
+      <p class="tick-value"><strong>4</strong> of 6 &mdash; fits</p>
+    </div>
+
+    <button class="dl" type="button" data-file="MelonBank_stash_19k_walkways.litematic">
+      Download <span class="sz">4.3 KB</span>
+    </button>
+  </article>
+
+  <article class="stash">
+    <header class="head">
+      <h2>40k</h2>
+      <p class="dubs"><span>40,656</span> double chests</p>
+    </header>
+
+    <div class="viz">
+      <div class="map" style="--cols:11" role="img"
+    aria-label="11 by 11 chunks, centre marked"><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c mid"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i><i class="c"></i></div>
+      <p class="cap">11 &times; 11 chunks</p>
+    </div>
+
+    <dl class="specs">
+      <div><dt>Footprint</dt><dd>176 &times; 176 &times; 27</dd></div>
+      <div><dt>Dupe stations</dt><dd>121</dd></div>
+      <div><dt>Blocks total</dt><dd>208,978</dd></div>
+      <div><dt>Walkway blocks</dt><dd>27,236</dd></div>
+      <div><dt>&nbsp;&nbsp;quartz</dt><dd>23,024</dd></div>
+      <div><dt>&nbsp;&nbsp;sea lantern</dt><dd>4,204</dd></div>
+      <div><dt>Walkway levels</dt><dd>3, 6, 9, 12, 15, 18</dd></div>
+    </dl>
+
+    <div class="tick">
+      <p class="tick-label">Chunk distance from centre</p>
+      <div class="gauge" role="img" aria-label="5 of 6 chunks">
+        <i class="seg on"></i><i class="seg on"></i><i class="seg on"></i><i class="seg on"></i><i class="seg on"></i><i class="seg"></i>
+      </div>
+      <p class="tick-value"><strong>5</strong> of 6 &mdash; fits</p>
+    </div>
+
+    <button class="dl" type="button" data-file="MelonBank_stash_40k_walkways.litematic">
+      Download <span class="sz">6.7 KB</span>
+    </button>
+  </article>
+  </div>
+
+  <footer class="foot">
+    <p>
+      <strong>Centre marker.</strong> The middle of each footprint is marked in
+      <code>redstone_block</code> &mdash; a short pillar off the floor and the nearest deck cell on
+      every walkway level. The whole build is quartz and sea lanterns, so a white marker would be
+      invisible. Stand there for the dupe: the gauge on each card is the worst-case chunk distance
+      from that spot, against the 6-chunk tick radius that every station has to sit inside.
+    </p>
+    <p>
+      <strong>Loading them.</strong> Drop the <code>.litematic</code> files into
+      <code>.minecraft/schematics</code> and open them in Litematica. Each was written by this
+      project's own writer and read back through its own reader, cell by cell, before being kept.
+    </p>
+    <p>
+      <strong>Sizes.</strong> A size is a request, the tick radius is a limit &mdash; so each name is
+      the nearest chunk rectangle that fits inside the radius, preferring margin over an exact match.
+      19k lands on 7&times;8 and 40k on 11&times;11, which are the two layouts already built.
+      The largest possible stash of this design is 13&times;13 &mdash; 169 stations, 56,784 dubs.
+    </p>
+  </footer>
+</div>

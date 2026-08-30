@@ -1,0 +1,45 @@
+{
+  "name": "melon-builder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A headless Minecraft building fleet: Mineflayer bots that read a Litematica schematic and build it.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "typecheck": "tsc --noEmit",
+    "clean": "tsc --build --clean",
+    "test": "tsc --build && node verify-publish-safety.mjs && node verify-shard.mjs && node verify-passloop.mjs && node verify-watchers.mjs && node verify-geometry.mjs && node verify-join.mjs && node verify-plan.mjs && node verify-fleet.mjs && node verify-bootstrap.mjs && node verify-flight.mjs && node verify-relay.mjs && node verify-chests.mjs && node verify-supply.mjs && node verify-operator.mjs && node verify-hover.mjs && node verify-airplace.mjs && node verify-hoppers.mjs && node verify-scaffold.mjs && node verify-ladders.mjs && node verify-reach-agreement.mjs && node verify-spotsearch.mjs && node verify-spotrank.mjs && node verify-routable.mjs && node verify-probe.mjs && node verify-movements.mjs && node verify-travel-gate.mjs && node verify-gatepolicy.mjs && node verify-connect-exit.mjs && node verify-limbo-exit.mjs",
+    "plan": "node --enable-source-maps dist/index.js plan",
+    "build-stash": "node --enable-source-maps dist/index.js build",
+    "probe": "node --enable-source-maps dist/index.js probe",
+    "lobby": "node --enable-source-maps dist/index.js lobby",
+    "schematic": "node --enable-source-maps dist/index.js schematic",
+    "login": "node --enable-source-maps dist/index.js login",
+    "bootstrap": "node --enable-source-maps dist/index.js bootstrap",
+    "panel": "node --enable-source-maps dist/index.js panel",
+    "relay": "node --enable-source-maps dist/index.js relay",
+    "survey": "node --enable-source-maps dist/index.js survey",
+    "chests": "node --enable-source-maps dist/index.js chests",
+    "hoppers": "node --enable-source-maps dist/index.js hoppers",
+    "blocks": "node --enable-source-maps dist/index.js blocks",
+    "rehome": "node --enable-source-maps dist/index.js rehome"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "minecraft-data": "^3.113.0",
+    "mineflayer": "^4.37.1",
+    "mineflayer-pathfinder": "^2.4.5",
+    "prismarine-nbt": "^2.8.0",
+    "prismarine-registry": "^1.12.0",
+    "socks": "^2.8.3",
+    "vec3": "^0.1.10"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.1",
+    "prismarine-chunk": "^1.38.0",
+    "typescript": "^5.6.3"
+  }
+}

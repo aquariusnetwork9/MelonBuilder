@@ -1,0 +1,27 @@
+[
+  {
+    "name": "MelonBank_stash_10k_walkways_LADDERS",
+    "label": "10k",
+    "dubs": 10080,
+    "chunks": 30,
+    "chunksX": 5,
+    "chunksZ": 6,
+    "blocksX": 80,
+    "blocksZ": 96,
+    "height": 27,
+    "worstChunkDistance": 3,
+    "walkwayBlocks": 4739,
+    "walkwayQuartz": 3904,
+    "walkwayLanterns": 748,
+    "walkwayMarkers": 7,
+    "totalBlocks": 49799,
+    "levels": [
+      5,
+      10,
+      15,
+      19
+    ],
+    "bytes": 2788,
+    "verified": true
+  }
+]
